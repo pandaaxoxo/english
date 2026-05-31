@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson · 27 May 2026 — The Diving Bell and the Butterfly</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --card: #131313;
+    --card-2: #181818;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.18);
+    --text: #fafafa;
+    --muted: #a3a3a3;
+    --dim: #525252;
+    --accent: #fbbf24;
+    --accent-soft: rgba(251, 191, 36, 0.08);
+    --accent-border: rgba(251, 191, 36, 0.25);
+    --success: #4ade80;
+    --error: #f87171;
+    --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 88px 32px 140px;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Ambient background glow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse at center, rgba(251,191,36,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 36px;
+    margin-bottom: 72px;
+    animation: fadeUp 0.5s ease-out;
+  }
+
+  .date {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .date::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  h1 {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    background: linear-gradient(180deg, #fff 0%, #b8b8b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* SECTIONS */
+  section {
+    margin-bottom: 96px;
+    animation: fadeUp 0.6s ease-out backwards;
+  }
+  section:nth-of-type(2) { animation-delay: 0.1s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 0.85;
+    font-family: var(--mono);
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent-border);
+    letter-spacing: -0.06em;
+    flex-shrink: 0;
+    min-width: 110px;
+    transition: -webkit-text-stroke 0.3s;
+  }
+  section:hover .section-num {
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+
+  .section-info { flex: 1; }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin: 40px 0 22px;
+    font-weight: 500;
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  h3::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  h3:first-of-type { margin-top: 0; }
+
+  /* CARDS */
+  .card-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    animation: fadeUp 0.45s ease-out backwards;
+  }
+  .card-group .card:nth-child(2) { animation-delay: 0.06s; }
+  .card-group .card:nth-child(3) { animation-delay: 0.12s; }
+  .card-group .card:nth-child(4) { animation-delay: 0.18s; }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 32px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.4;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+    box-shadow:
+      0 24px 60px -24px rgba(0,0,0,0.6),
+      0 0 0 1px rgba(251,191,36,0.06);
+  }
+  .card:hover::before {
+    width: 100%;
+    opacity: 1;
+  }
+
+  .card.practice::before { width: 80px; opacity: 0.7; }
+
+  .card-index {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    font-family: var(--mono);
+    transition: color 0.3s;
+  }
+  .card:hover .card-index { color: var(--muted); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .pill::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .pill.accent {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .pill.accent::before {
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+  }
+
+  .card-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .card-desc strong { color: var(--text); font-weight: 500; }
+  .card-desc code, .card-desc em {
+    background: rgba(251,191,36,0.08);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* WORD LIST */
+  .word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+  .word-item {
+    display: flex;
+    gap: 20px;
+    padding: 11px 14px 11px 16px;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.02);
+    font-size: 14px;
+    border-left: 2px solid transparent;
+    transition: all 0.18s ease;
+  }
+  .word-item:hover {
+    background: rgba(251,191,36,0.04);
+    border-left-color: var(--accent);
+    transform: translateX(2px);
+  }
+  .word-en {
+    color: var(--accent);
+    font-weight: 500;
+    font-family: var(--mono);
+    min-width: 220px;
+    flex-shrink: 0;
+    font-size: 13px;
+    transition: text-shadow 0.18s;
+  }
+  .word-item:hover .word-en {
+    text-shadow: 0 0 12px rgba(251,191,36,0.4);
+  }
+  .word-def { color: var(--muted); line-height: 1.6; }
+
+  /* QUOTE */
+  .quote {
+    position: relative;
+    padding: 16px 20px 16px 46px;
+    margin: 18px 0 22px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    background: linear-gradient(135deg, rgba(251,191,36,0.06), rgba(251,191,36,0.02));
+    border-radius: 10px;
+    border: 1px solid rgba(251,191,36,0.12);
+  }
+  .quote::before {
+    content: '\201C';
+    position: absolute;
+    top: 4px;
+    left: 14px;
+    font-size: 42px;
+    color: var(--accent);
+    opacity: 0.55;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .quote-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+
+  /* BUTTONS */
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.18s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background: #fcd34d;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -6px rgba(251,191,36,0.45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.035);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  /* EXERCISE */
+  .exercise {
+    margin-top: 26px;
+    padding: 22px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .exercise-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 16px;
+  }
+  .exercise-prompt {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  .exercise-progress {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    transition: all 0.3s ease;
+  }
+  .dot.done { background: rgba(251,191,36,0.35); }
+  .dot.active {
+    background: var(--accent);
+    width: 18px;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(251,191,36,0.5);
+  }
+
+  .exercise-q {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    letter-spacing: -0.01em;
+  }
+  .exercise-q-text {
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    padding: 14px 16px;
+    background: rgba(251,191,36,0.04);
+    border-radius: 7px;
+    border-left: 2px solid var(--accent-border);
+  }
+  .exercise-input {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-family: inherit;
+    margin-bottom: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .exercise-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(251,191,36,0.1);
+  }
+  .exercise-controls { display: flex; gap: 8px; }
+
+  .exercise-feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    animation: fadeUp 0.25s ease-out;
+  }
+  .exercise-feedback.show { display: block; }
+  .exercise-feedback.correct {
+    background: rgba(74, 222, 128, 0.08);
+    color: var(--success);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+  }
+  .exercise-feedback.incorrect {
+    background: rgba(248, 113, 113, 0.08);
+    color: var(--error);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+  }
+  .feedback-extra {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255,255,255,0.08);
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+  .feedback-extra .lbl {
+    display: inline-block;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 9.5px;
+    font-family: var(--mono);
+    margin-right: 8px;
+    min-width: 75px;
+    font-weight: 600;
+  }
+
+  /* WORD CHOICE EXERCISE */
+  .word-row {
+    font-size: 17px;
+    line-height: 2.5;
+    margin-bottom: 18px;
+    padding: 8px 0;
+  }
+  .word-choice {
+    display: inline-block;
+    padding: 6px 11px;
+    margin: 3px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 14px;
+    color: var(--text);
+    background: rgba(255,255,255,0.02);
+  }
+  .word-choice:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -6px rgba(251,191,36,0.3);
+  }
+  .word-choice.correct {
+    background: var(--success);
+    color: #0a0a0a;
+    border-color: var(--success);
+    transform: scale(1.05);
+  }
+  .word-choice.wrong {
+    background: var(--error);
+    color: #0a0a0a;
+    border-color: var(--error);
+  }
+  .word-choice.disabled { cursor: default; }
+  .word-choice.disabled:hover { transform: none; box-shadow: none; }
+
+  /* CHOICE BUTTONS */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .choice {
+    text-align: left;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 13px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.18s ease;
+    width: 100%;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .choice::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .choice:hover {
+    border-color: var(--accent-border);
+    background: rgba(251,191,36,0.04);
+    transform: translateX(3px);
+  }
+  .choice:hover::before { background: var(--accent); }
+  .choice.correct {
+    background: rgba(74, 222, 128, 0.1);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .choice.correct::before { background: var(--success); box-shadow: 0 0 8px var(--success); }
+  .choice.wrong {
+    background: rgba(248, 113, 113, 0.1);
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .choice.wrong::before { background: var(--error); }
+  .choice.disabled { cursor: default; }
+  .choice.disabled:hover { transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    body { padding: 52px 18px 80px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .section-num { font-size: 60px; min-width: 0; }
+    .card { padding: 24px; }
+    .card-index { top: 20px; right: 20px; }
+    .word-en { min-width: 140px; font-size: 12px; }
+    .word-item { flex-direction: column; gap: 4px; }
+    .exercise-q { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="date">27 May 2026 · Reading</div>
+  <h1>The Diving Bell and the Butterfly</h1>
+</header>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <div class="section-label">Covered</div>
+      <h2>What we worked through</h2>
+    </div>
+  </div>
+
+  <h3>Theory</h3>
+  <div class="card-group">
+
+    <div class="card">
+      <span class="card-index">01 / 01</span>
+      <div class="pill accent">Theory</div>
+      <div class="card-title">Analyzing metaphors in text</div>
+      <div class="card-desc">
+        A <strong>metaphor</strong> is a word used in a non-literal sense. In a metaphorical phrase, usually <strong>one</strong> word or expression carries the figurative meaning — the rest is literal.<br><br>
+
+        <strong>Three steps to break a metaphor down:</strong><br>
+        1. Find the word that cannot be understood literally in this context<br>
+        2. Recall its <em>literal</em> meaning<br>
+        3. Work out what it means <em>here</em>, in this specific context<br><br>
+
+        <strong>Example from the text:</strong><br>
+        <code>The life I once knew was snuffed out.</code><br>
+        → metaphorical word: <em>snuffed out</em><br>
+        → literally: to extinguish (a candle)<br>
+        → in context: ended abruptly and completely
+      </div>
+      <button class="btn-primary" onclick="startExercise('rule-metaphor')">Generate exercise</button>
+      <div class="exercise" id="ex-rule-metaphor" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <h3>New vocabulary</h3>
+  <div class="card-group">
+
+    <div class="card">
+      <span class="card-index">01 / 03</span>
+      <div class="pill">Medical</div>
+      <div class="card-title">Medical vocabulary</div>
+      <div class="word-list">
+        <div class="word-item"><span class="word-en">IV (intravenous)</span><span class="word-def">delivered into a vein; an <em>IV pole</em> is the stand that holds the drip bag</span></div>
+        <div class="word-item"><span class="word-en">drip-feed</span><span class="word-def">to feed slowly, usually through a tube or drip</span></div>
+        <div class="word-item"><span class="word-en">bronchial tubes</span><span class="word-def">the airways that carry air into the lungs</span></div>
+        <div class="word-item"><span class="word-en">congested</span><span class="word-def">blocked or clogged, often with mucus</span></div>
+        <div class="word-item"><span class="word-en">stiffness</span><span class="word-def">rigidity; difficulty moving a joint or limb</span></div>
+        <div class="word-item"><span class="word-en">bedridden</span><span class="word-def">confined to bed due to illness or disability</span></div>
+        <div class="word-item"><span class="word-en">brainstem</span><span class="word-def">the part of the brain that connects to the spinal cord</span></div>
+        <div class="word-item"><span class="word-en">cerebrovascular accident</span><span class="word-def">medical term for a stroke (abbr. CVA)</span></div>
+        <div class="word-item"><span class="word-en">stroke</span><span class="word-def">a sudden interruption of blood supply to the brain</span></div>
+        <div class="word-item"><span class="word-en">locked-in syndrome</span><span class="word-def">a fully conscious mind trapped in a body unable to move or speak</span></div>
+      </div>
+      <button class="btn-primary" onclick="startExercise('vocab-medical')">Generate exercise</button>
+      <div class="exercise" id="ex-vocab-medical" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <span class="card-index">02 / 03</span>
+      <div class="pill">Literary</div>
+      <div class="card-title">Literary &amp; descriptive vocabulary</div>
+      <div class="word-list">
+        <div class="word-item"><span class="word-en">hermit crab</span><span class="word-def">a crab that lives inside an empty shell for protection</span></div>
+        <div class="word-item"><span class="word-en">to snuff out</span><span class="word-def">to extinguish (a candle); fig. to end something suddenly</span></div>
+        <div class="word-item"><span class="word-en">grogginess</span><span class="word-def">feeling weak, dazed or unsteady, often after sleep or illness</span></div>
+        <div class="word-item"><span class="word-en">somnolence</span><span class="word-def">strong drowsiness; medical term for sleepiness</span></div>
+        <div class="word-item"><span class="word-en">emissary</span><span class="word-def">a person sent on a special mission as someone's representative</span></div>
+        <div class="word-item"><span class="word-en">cocoon</span><span class="word-def">silky case spun by a caterpillar; fig. a protective shell</span></div>
+        <div class="word-item"><span class="word-en">to surface</span><span class="word-def">to rise to the top of water; fig. to gradually regain consciousness or appear</span></div>
+        <div class="word-item"><span class="word-en">to punctuate</span><span class="word-def">to add punctuation marks; fig. to interrupt at regular intervals</span></div>
+      </div>
+      <button class="btn-primary" onclick="startExercise('vocab-literary')">Generate exercise</button>
+      <div class="exercise" id="ex-vocab-literary" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <span class="card-index">03 / 03</span>
+      <div class="pill">References</div>
+      <div class="card-title">Mythological &amp; geographical references</div>
+      <div class="word-list">
+        <div class="word-item"><span class="word-en">King Midas</span><span class="word-def">Greek myth: a king whose touch turned everything into gold</span></div>
+        <div class="word-item"><span class="word-en">the Golden Fleece</span><span class="word-def">the prize sought by Jason and the Argonauts</span></div>
+        <div class="word-item"><span class="word-en">Atlantis</span><span class="word-def">a legendary island said to have sunk beneath the sea</span></div>
+        <div class="word-item"><span class="word-en">Tierra del Fuego</span><span class="word-def">an archipelago at the southern tip of South America</span></div>
+      </div>
+      <button class="btn-primary" onclick="startExercise('vocab-references')">Generate exercise</button>
+      <div class="exercise" id="ex-vocab-references" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <div class="section-label">Practice</div>
+      <h2>Growth areas from this lesson</h2>
+    </div>
+  </div>
+
+  <div class="card-group">
+
+    <div class="card practice">
+      <span class="card-index">01 / 02</span>
+      <div class="pill accent">Reading numbers aloud</div>
+      <div class="card-title">"And" between hundreds and tens/units (British English)</div>
+      <div class="card-desc">
+        In British English, when reading three-digit (and larger) numbers aloud, always insert <code>and</code> between the hundreds and the rest:<br><br>
+        <strong>119</strong> → one hundred <em>and</em> nineteen<br>
+        <strong>207</strong> → two hundred <em>and</em> seven<br>
+        <strong>1052</strong> → one thousand <em>and</em> fifty-two<br><br>
+        In American English, <code>and</code> is often dropped in casual speech, but in formal reading and literary texts it is normally kept.
+      </div>
+      <div class="quote">
+        <div class="quote-label">From the lesson</div>
+        Reading "room 119", the teacher pointed out: "...don't forget [<em>and</em>] between hundreds"
+      </div>
+      <button class="btn-primary" onclick="startExercise('err-numbers')">Practice</button>
+      <div class="exercise" id="ex-err-numbers" style="display:none"></div>
+    </div>
+
+    <div class="card practice">
+      <span class="card-index">02 / 02</span>
+      <div class="pill accent">Medical abbreviations</div>
+      <div class="card-title">Recognizing medical abbreviations in a text</div>
+      <div class="card-desc">
+        In English narrative and journalistic texts, medical terms are often given as abbreviations. They can easily be misread as a regular word or a Roman numeral — but they aren't.<br><br>
+        <code>IV</code> = intravenous<br>
+        <code>ICU</code> = intensive care unit<br>
+        <code>ER</code> = emergency room<br>
+        <code>BP</code> = blood pressure<br>
+        <code>CPR</code> = cardiopulmonary resuscitation<br>
+        <code>Rx</code> = prescription<br>
+        <code>DNR</code> = do not resuscitate
+      </div>
+      <div class="quote">
+        <div class="quote-label">From the lesson</div>
+        "the IV pole" was read as "the fourth pole" — the teacher clarified that <em>IV</em> here is the abbreviation for <em>intravenous</em>, not the Roman numeral 4.
+      </div>
+      <button class="btn-primary" onclick="startExercise('err-iv')">Practice</button>
+      <div class="exercise" id="ex-err-iv" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const exercises = {
+  'rule-metaphor': {
+    type: 'words',
+    prompt: 'Click the metaphorical word',
+    pool: [
+      { phrase: ['My', 'heart', 'sank', 'when', 'I', 'heard', 'the', 'news'], answer: 'sank', literal: 'descended, dropped down', meaning: 'felt sudden deep disappointment' },
+      { phrase: ['The', 'silence', 'was', 'deafening'], answer: 'deafening', literal: 'so loud it damages hearing', meaning: 'overwhelming, hard to bear (about silence)' },
+      { phrase: ['Time', 'flies', 'when', "you're", 'having', 'fun'], answer: 'flies', literal: 'moves through the air like a bird', meaning: 'passes very quickly' },
+      { phrase: ['Her', 'words', 'cut', 'me', 'deeply'], answer: 'cut', literal: 'sliced with a sharp object', meaning: 'caused deep emotional pain' },
+      { phrase: ['He', 'drowned', 'in', 'paperwork'], answer: 'drowned', literal: 'died from being underwater', meaning: 'was completely overwhelmed by the volume' },
+      { phrase: ['Hope', 'is', 'a', 'beacon', 'in', 'the', 'darkness'], answer: 'beacon', literal: 'a light used as a signal or guide', meaning: 'a guiding source of inspiration' },
+      { phrase: ['The', 'memory', 'haunted', 'her', 'for', 'years'], answer: 'haunted', literal: 'appeared as a ghost', meaning: 'kept disturbing her thoughts persistently' },
+      { phrase: ['The', 'life', 'I', 'once', 'knew', 'was', 'snuffed', 'out'], answer: 'snuffed', literal: 'extinguished (like a candle)', meaning: 'ended abruptly and completely' },
+      { phrase: ['My', 'cocoon', 'becomes', 'less', 'oppressive'], answer: 'cocoon', literal: 'silky case spun by a caterpillar', meaning: 'the body experienced as a confining shell' },
+      { phrase: ['When', 'I', 'finally', 'surfaced', 'from', 'the', 'coma'], answer: 'surfaced', literal: 'came up to the top of water', meaning: 'gradually regained consciousness' },
+    ]
+  },
+
+  'vocab-medical': {
+    type: 'choice',
+    prompt: 'Choose the correct meaning',
+    pool: [
+      { q: 'IV pole', options: ['stand holding the drip bag', 'fourth pole', 'surgical tripod', 'oxygen stand'], correct: 0 },
+      { q: 'bedridden', options: ['confined to bed by illness', 'recovering', 'seriously ill but mobile', 'paralyzed'], correct: 0 },
+      { q: 'bronchial tubes', options: ['airways carrying air into the lungs', 'the windpipe (trachea)', 'vocal cords', 'alveoli'], correct: 0 },
+      { q: 'brainstem', options: ['part connecting brain to spinal cord', 'outer layer of the brain', 'the spinal cord itself', 'cerebellum'], correct: 0 },
+      { q: 'locked-in syndrome', options: ['conscious mind in an unresponsive body', 'fear of enclosed spaces', 'catatonia', 'aphasia'], correct: 0 },
+      { q: 'stiffness', options: ['rigidity; hard to move a joint', 'weakness', 'numbness', 'swelling'], correct: 0 },
+      { q: 'congested', options: ['blocked, clogged with mucus', 'inflamed', 'dehydrated', 'overheated'], correct: 0 },
+      { q: 'drip-feed', options: ['to feed slowly through a tube or drip', 'to give injections', 'to flush the stomach', 'to give water through a straw'], correct: 0 },
+    ]
+  },
+
+  'vocab-literary': {
+    type: 'choice',
+    prompt: 'Choose the correct meaning',
+    pool: [
+      { q: 'hermit crab', options: ['a crab living inside an empty shell', 'spider crab', 'king crab', 'fiddler crab'], correct: 0 },
+      { q: 'to snuff out', options: ['to extinguish; to end suddenly', 'to take snuff (tobacco)', 'to cross out', 'to snort'], correct: 0 },
+      { q: 'somnolence', options: ['strong drowsiness (medical)', 'insomnia', 'lethargy from depression', 'nightmares'], correct: 0 },
+      { q: 'grogginess', options: ['feeling weak, dazed, unsteady', 'a hangover', 'irritability', 'anxiety'], correct: 0 },
+      { q: 'emissary', options: ["a person sent on someone's special mission", 'a company spokesperson', 'a delegate at a conference', 'a neutral observer'], correct: 0 },
+      { q: 'to surface (figurative)', options: ['to gradually regain consciousness; to appear', 'to appear suddenly', 'to be exposed publicly', 'to pop up'], correct: 0 },
+      { q: 'cocoon (figurative)', options: ['a protective shell or isolation', 'a warm blanket', 'a cramped space', 'a personal bubble'], correct: 0 },
+      { q: 'to punctuate (figurative)', options: ['to mark or interrupt at regular intervals', 'to emphasize something', 'to bring something to a stop', 'to highlight with an accent'], correct: 0 },
+    ]
+  },
+
+  'vocab-references': {
+    type: 'choice',
+    prompt: 'What is this / where does it come from?',
+    pool: [
+      { q: 'King Midas', options: ['a king whose touch turned things to gold', 'founder of Carthage', 'a Shakespearean character', 'a Persian conqueror'], correct: 0 },
+      { q: 'the Golden Fleece', options: ['the prize sought by Jason and the Argonauts', 'an Olympic award', 'symbol of royal power', 'a sacred relic at Delphi'], correct: 0 },
+      { q: 'Atlantis', options: ['a legendary island said to have sunk', 'capital of ancient Crete', 'an island in the Aegean Sea', 'a lost city in the Andes'], correct: 0 },
+      { q: 'Tierra del Fuego', options: ['archipelago at the southern tip of South America', 'a volcanic island in the Pacific', 'a desert in Mexico', 'a region in Spain'], correct: 0 },
+    ]
+  },
+
+  'err-numbers': {
+    type: 'input',
+    prompt: 'Write the number in words (with "and")',
+    pool: [
+      { q: '119', a: ['one hundred and nineteen'] },
+      { q: '256', a: ['two hundred and fifty-six', 'two hundred and fifty six'] },
+      { q: '703', a: ['seven hundred and three'] },
+      { q: '481', a: ['four hundred and eighty-one', 'four hundred and eighty one'] },
+      { q: '999', a: ['nine hundred and ninety-nine', 'nine hundred and ninety nine'] },
+      { q: '305', a: ['three hundred and five'] },
+      { q: '2008', a: ['two thousand and eight'] },
+      { q: '1207', a: ['one thousand two hundred and seven'] },
+    ]
+  },
+
+  'err-iv': {
+    type: 'choice',
+    prompt: 'What does this abbreviation stand for?',
+    pool: [
+      { q: 'IV', options: ['intravenous', 'individual ventilation', 'inferior vena cava', 'immediate value'], correct: 0 },
+      { q: 'ICU', options: ['intensive care unit', 'internal control unit', 'immediate care urgency', 'infection control unit'], correct: 0 },
+      { q: 'ER', options: ['emergency room', 'electronic record', 'extended release', 'estrogen receptor'], correct: 0 },
+      { q: 'BP', options: ['blood pressure', 'breathing pattern', 'body posture', 'bone pain'], correct: 0 },
+      { q: 'CPR', options: ['cardiopulmonary resuscitation', 'critical patient report', 'controlled pulse rate', 'chest pain response'], correct: 0 },
+      { q: 'Rx', options: ['prescription', 'X-ray', 'respiratory infection', 'reflex'], correct: 0 },
+      { q: 'DNR', options: ['do not resuscitate', 'daily nurse round', 'diagnostic note record', 'delayed neural response'], correct: 0 },
+    ]
+  },
+};
+
+const exerciseState = {};
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildPool(id) {
+  const cfg = exercises[id];
+  const pool = cfg.pool.map(item => {
+    if (cfg.type === 'choice') {
+      const order = item.options.map((opt, i) => ({ opt, orig: i }));
+      shuffle(order);
+      return {
+        q: item.q,
+        options: order.map(o => o.opt),
+        correct: order.findIndex(o => o.orig === item.correct)
+      };
+    }
+    return item;
+  });
+  return shuffle(pool);
+}
+
+function startExercise(id) {
+  if (!exercises[id]) return;
+  if (!exerciseState[id]) {
+    exerciseState[id] = { pool: buildPool(id), index: 0 };
+  }
+  const container = document.getElementById('ex-' + id);
+  container.style.display = 'block';
+  renderExercise(id, container);
+  container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+function renderProgressDots(state) {
+  let html = '<div class="exercise-progress">';
+  for (let i = 0; i < state.pool.length; i++) {
+    let cls = '';
+    if (i < state.index) cls = 'done';
+    else if (i === state.index) cls = 'active';
+    html += `<div class="dot ${cls}"></div>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderExercise(id, container) {
+  const cfg = exercises[id];
+  const state = exerciseState[id];
+  const item = state.pool[state.index];
+
+  let html = `<div class="exercise-head">
+    <div class="exercise-prompt">${escapeHtml(cfg.prompt)}</div>
+    ${renderProgressDots(state)}
+  </div>`;
+
+  if (cfg.type === 'input') {
+    html += `<div class="exercise-q">${escapeHtml(item.q)}</div>`;
+    html += `<input type="text" class="exercise-input" id="input-${id}" placeholder="your answer..." autocomplete="off" spellcheck="false">`;
+    html += `<div class="exercise-controls">`;
+    html += `<button class="btn-primary" onclick="checkInput('${id}')">Check</button>`;
+    html += `<button class="btn-secondary" onclick="nextExercise('${id}')">Next</button>`;
+    html += `</div>`;
+    html += `<div class="exercise-feedback" id="fb-${id}"></div>`;
+  } else if (cfg.type === 'words') {
+    html += `<div class="word-row" id="words-${id}">`;
+    item.phrase.forEach(w => {
+      const safe = escapeHtml(w).replace(/'/g, "\\'");
+      html += `<span class="word-choice" data-word="${escapeHtml(w)}" onclick="checkWord('${id}', this, '${safe}')">${escapeHtml(w)}</span> `;
+    });
+    html += `</div>`;
+    html += `<div class="exercise-controls">`;
+    html += `<button class="btn-secondary" onclick="nextExercise('${id}')">Next</button>`;
+    html += `</div>`;
+    html += `<div class="exercise-feedback" id="fb-${id}"></div>`;
+  } else if (cfg.type === 'choice') {
+    html += `<div class="exercise-q-text">${escapeHtml(item.q)}</div>`;
+    html += `<div class="choices" id="choices-${id}">`;
+    item.options.forEach((opt, i) => {
+      html += `<button class="choice" onclick="checkChoice('${id}', this, ${i})"><span>${escapeHtml(opt)}</span></button>`;
+    });
+    html += `</div>`;
+    html += `<div class="exercise-controls">`;
+    html += `<button class="btn-secondary" onclick="nextExercise('${id}')">Next</button>`;
+    html += `</div>`;
+    html += `<div class="exercise-feedback" id="fb-${id}"></div>`;
+  }
+
+  container.innerHTML = html;
+
+  if (cfg.type === 'input') {
+    const inp = document.getElementById('input-' + id);
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkInput(id);
+    });
+    inp.focus();
+  }
+}
+
+function nextExercise(id) {
+  const state = exerciseState[id];
+  state.index = (state.index + 1) % state.pool.length;
+  if (state.index === 0) {
+    state.pool = buildPool(id);
+  }
+  renderExercise(id, document.getElementById('ex-' + id));
+}
+
+function checkInput(id) {
+  const state = exerciseState[id];
+  const item = state.pool[state.index];
+  const input = document.getElementById('input-' + id);
+  const fb = document.getElementById('fb-' + id);
+  const val = input.value.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
+  const correct = item.a.some(a => a.toLowerCase() === val);
+
+  fb.className = 'exercise-feedback show ' + (correct ? 'correct' : 'incorrect');
+  fb.innerHTML = correct
+    ? `✓ Correct`
+    : `✗ Correct answer: <strong>${escapeHtml(item.a[0])}</strong>`;
+}
+
+function checkWord(id, el, word) {
+  const state = exerciseState[id];
+  const item = state.pool[state.index];
+  const fb = document.getElementById('fb-' + id);
+  const allWords = document.querySelectorAll(`#words-${id} .word-choice`);
+
+  allWords.forEach(w => {
+    w.classList.add('disabled');
+    w.onclick = null;
+    if (w.dataset.word === item.answer) {
+      w.classList.add('correct');
+    }
+  });
+  if (word !== item.answer) {
+    el.classList.add('wrong');
+  }
+
+  const ok = word === item.answer;
+  const header = ok
+    ? `✓ Correct — <strong>${escapeHtml(item.answer)}</strong>`
+    : `✗ Metaphorical word: <strong>${escapeHtml(item.answer)}</strong>`;
+  let extra = '';
+  if (item.literal || item.meaning) {
+    extra = '<div class="feedback-extra">';
+    if (item.literal) extra += `<div><span class="lbl">literally</span>${escapeHtml(item.literal)}</div>`;
+    if (item.meaning) extra += `<div><span class="lbl">in context</span>${escapeHtml(item.meaning)}</div>`;
+    extra += '</div>';
+  }
+  fb.className = 'exercise-feedback show ' + (ok ? 'correct' : 'incorrect');
+  fb.innerHTML = header + extra;
+}
+
+function checkChoice(id, el, idx) {
+  const state = exerciseState[id];
+  const item = state.pool[state.index];
+  const fb = document.getElementById('fb-' + id);
+  const allChoices = document.querySelectorAll(`#choices-${id} .choice`);
+
+  allChoices.forEach((c, i) => {
+    c.classList.add('disabled');
+    c.onclick = null;
+    if (i === item.correct) c.classList.add('correct');
+  });
+  if (idx !== item.correct) {
+    el.classList.add('wrong');
+  }
+
+  const ok = idx === item.correct;
+  fb.className = 'exercise-feedback show ' + (ok ? 'correct' : 'incorrect');
+  fb.innerHTML = ok
+    ? `✓ Correct`
+    : `✗ Correct answer: <strong>${escapeHtml(item.options[item.correct])}</strong>`;
+}
+</script>
+
+</body>
+</html>
